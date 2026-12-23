@@ -3,18 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Turntable Stage Audio v5 (12-Track) — Magic From Electronic Systems</title>
+<title>Turntable Stage Audio (12-Track Edition)</title>
 <style>
   :root {
-    --bg: #080808;
-    --card: #121212;
-    --border: #2b2312;
+    --bg: #0b0b0d;
+    --card: #151519;
+    --border: #2c2c34;
     --gold: #d4af37;
-    --gold-bright: #f5d36c;
-    --text: #f0ece1;
-    --muted: #8a8270;
-    --green: #2ecc71;
-    --red: #e74c3c;
+    --gold-dim: #9c7f22;
+    --text: #f3f3f5;
+    --muted: #9a9aa6;
+    --green: #34d399;
+    --red: #f87171;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body {
@@ -27,30 +27,29 @@
   }
   .header {
     text-align: center;
-    border-bottom: 1px solid var(--border);
     padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
     margin-bottom: 12px;
   }
-  .brand {
+  .header h1 {
+    margin: 0;
+    font-size: 18px;
+    letter-spacing: 1.5px;
     color: var(--gold);
-    font-size: 13px;
-    font-weight: 800;
-    letter-spacing: 2px;
     text-transform: uppercase;
   }
-  .sub {
-    color: var(--muted);
+  .header p {
+    margin: 3px 0 0;
     font-size: 11px;
-    margin-top: 2px;
-    letter-spacing: 0.8px;
+    color: var(--muted);
   }
   .mode-bar {
-    display: flex;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     gap: 8px;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
   }
   .mode-btn {
-    flex: 1;
     padding: 11px 8px;
     border-radius: 8px;
     border: 1px solid var(--border);
@@ -58,107 +57,127 @@
     color: var(--muted);
     font-weight: 700;
     font-size: 12px;
-    text-align: center;
     cursor: pointer;
-    text-transform: uppercase;
+    text-align: center;
   }
   .mode-btn.active {
+    background: var(--gold);
+    color: #0b0b0d;
     border-color: var(--gold);
-    background: #1f190b;
-    color: var(--gold-bright);
   }
   .status-box {
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: 10px;
-    padding: 12px;
-    margin-bottom: 12px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
     text-align: center;
   }
-  .status-row {
-    display: flex;
-    justify-content: space-between;
-    font-size: 12px;
-    margin-bottom: 6px;
-  }
-  .badge {
-    padding: 2px 8px;
-    border-radius: 4px;
+  .status-main {
+    font-size: 14px;
     font-weight: 700;
-    font-size: 11px;
+    color: var(--green);
   }
-  .badge-off { background: #2a1414; color: var(--red); }
-  .badge-on  { background: #132b1c; color: var(--green); }
-  .now-playing {
-    font-size: 15px;
-    font-weight: 800;
-    color: var(--gold-bright);
-    margin-top: 4px;
+  .status-sub {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 8px;
   }
   .btn {
-    display: block;
-    width: 100%;
-    padding: 13px;
-    margin-bottom: 9px;
+    background: var(--card);
+    border: 1px solid var(--gold-dim);
+    color: var(--gold);
+    padding: 12px 8px;
     border-radius: 8px;
-    border: 1px solid var(--gold);
-    background: linear-gradient(180deg, #241d0e, #141007);
-    color: var(--gold-bright);
-    font-weight: 800;
-    font-size: 13px;
-    letter-spacing: 0.6px;
-    text-transform: uppercase;
+    font-size: 12px;
+    font-weight: 700;
     cursor: pointer;
     text-align: center;
   }
-  .btn:active { transform: scale(0.98); }
-  .btn-secondary {
-    border-color: #3a3220;
-    background: #141414;
-    color: var(--text);
+  .btn:active {
+    background: var(--gold);
+    color: #000;
   }
-  .btn-blackout {
-    border-color: #555;
-    background: #000;
-    color: #ccc;
+  .btn.primary {
+    background: var(--gold);
+    color: #000;
+    border-color: var(--gold);
   }
-  .row-flex {
-    display: flex;
-    gap: 8px;
-    margin-bottom: 9px;
+  .btn.danger {
+    border-color: #7f1d1d;
+    color: var(--red);
   }
-  .row-flex .btn { margin-bottom: 0; }
-  .track-list {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 8px;
-    margin-top: 10px;
-  }
-  .track-row {
+  .buzzer-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 7px 6px;
-    border-bottom: 1px solid #1c1912;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 10px;
+    margin-bottom: 10px;
     font-size: 12px;
   }
-  .track-row:last-child { border-bottom: none; }
-  .track-info { flex: 1; padding-right: 6px; }
-  .track-num { color: var(--gold); font-weight: 800; margin-right: 5px; }
-  .track-title { color: var(--muted); font-size: 11px; display: block; margin-left: 34px; }
-  .track-state { font-size: 10px; font-weight: 800; margin-right: 6px; }
-  .ready { color: var(--green); }
-  .missing { color: var(--red); }
-  .mini-btn {
-    padding: 5px 8px;
-    border-radius: 5px;
-    border: 1px solid #3a3220;
-    background: #1b1811;
-    color: var(--gold-bright);
-    font-size: 10px;
+  .buzzer-row button {
+    background: #23232b;
+    border: 1px solid var(--gold-dim);
+    color: var(--gold);
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 11px;
     font-weight: 700;
-    margin-left: 4px;
+  }
+  .track-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+  .track-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 10px;
+  }
+  .track-info {
+    display: flex;
+    flex-direction: column;
+  }
+  .track-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .track-sub {
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .track-actions {
+    display: flex;
+    gap: 6px;
+  }
+  .mini-btn {
+    background: #22222a;
+    border: 1px solid var(--border);
+    color: var(--gold);
+    padding: 6px 9px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .badge-ok {
+    color: var(--green);
+    font-weight: 700;
   }
   #blackoutOverlay {
     display: none;
@@ -166,264 +185,279 @@
     inset: 0;
     background: #000000;
     z-index: 9999;
-    touch-action: manipulation;
   }
-  input[type="file"] { display: none; }
 </style>
 </head>
 <body>
 
 <div class="header">
-  <div class="brand">Magic From Electronic Systems</div>
-  <div class="sub">Created By Graham Hickman • Custom 12-Track Edition (v5)</div>
+  <h1>Turntable Stage Audio</h1>
+  <p>Magic From Electronic Systems &bull; Custom 12-Track Edition</p>
 </div>
 
 <div class="mode-bar">
-  <div id="modeEasy" class="mode-btn active" onclick="setMode('EASY')">Easy Mode (All 12 Play)</div>
-  <div id="modeFull" class="mode-btn" onclick="setMode('FULL')">Full-On (#2+ Buzzer)</div>
+  <div id="btnEasy" class="mode-btn active" onclick="setMode('easy')">EASY MODE<br><span style="font-size:10px;font-weight:400;">All 12 Records Play</span></div>
+  <div id="btnFull" class="mode-btn" onclick="setMode('full')">FULL-ON MODE<br><span style="font-size:10px;font-weight:400;">#1 Plays &bull; #2–12 Buzz</span></div>
 </div>
 
 <div class="status-box">
-  <div class="status-row">
-    <span>BLE: <span id="bleBadge" class="badge badge-off">DISCONNECTED</span></span>
-    <span>Scan Count: <strong id="scanCountLabel" style="color:var(--gold-bright)">0</strong></span>
+  <div id="statusMain" class="status-main">Ready &mdash; Tap 1. Connect Turntable</div>
+  <div id="statusSub" class="status-sub">Mode: Easy (All 12 Tracks Active) &bull; Record #1 Armed Next</div>
+</div>
+
+<div class="grid-2">
+  <button class="btn primary" onclick="connectBLE()">1. Connect Turntable</button>
+  <button class="btn" onclick="unlockAudio()">2. Unlock Audio Engine</button>
+</div>
+
+<div class="grid-2">
+  <button class="btn" onclick="document.getElementById('batchInput').click()">3A. Batch Load MP3s</button>
+  <button class="btn" onclick="document.getElementById('buzzerInput').click()">3B. Load Buzzer Clip</button>
+</div>
+
+<div class="grid-2">
+  <button class="btn danger" onclick="resetRoutine()">Reset To #1</button>
+  <button class="btn" onclick="enterBlackout()">Pocket Blackout</button>
+</div>
+
+<div class="buzzer-row">
+  <div>
+    <strong>Full-On Lockout Buzzer:</strong>
+    <span id="buzzerStatus" style="color:var(--muted);">Not loaded</span>
   </div>
-  <div class="now-playing" id="statusText">Standby — Load Audio &amp; Connect Turntable</div>
+  <button onclick="testBuzzer()">Test Buzzer</button>
 </div>
 
-<button class="btn" onclick="connectBLE()">1. Connect Turntable</button>
+<input type="file" id="batchInput" multiple style="display:none" onchange="handleBatchFiles(this.files)">
+<input type="file" id="buzzerInput" style="display:none" onchange="handleBuzzerFile(this.files)">
+<input type="file" id="singleInput" style="display:none" onchange="handleSingleFile(this.files)">
 
-<div class="row-flex">
-  <button class="btn btn-secondary" style="flex:2" onclick="document.getElementById('batchInput').click()">2A. Load All 12 Songs (0001–0012)</button>
-  <button class="btn btn-secondary" style="flex:1" onclick="resetCounter()">Reset To #1</button>
-</div>
+<div id="trackList" class="track-list"></div>
 
-<div class="row-flex">
-  <button class="btn btn-secondary" style="flex:2" onclick="document.getElementById('buzzerInput').click()">2B. Load Buzzer (<span id="buzzerStatus">None</span>)</button>
-  <button class="btn btn-secondary" style="flex:1" onclick="testBuzzer()">Test Buzzer</button>
-</div>
-
-<button class="btn btn-blackout" onclick="enterBlackout()">3. Pocket Blackout Mode (Double-Tap Exit)</button>
-
-<input type="file" id="batchInput" accept="audio/*" multiple onchange="handleBatchFiles(this.files)">
-<input type="file" id="buzzerInput" accept="audio/*" onchange="handleBuzzerFile(this.files[0])">
-<input type="file" id="singleInput" accept="audio/*" onchange="handleSingleFile(this.files[0])">
-
-<div class="track-list" id="trackList"></div>
-
-<div id="blackoutOverlay"></div>
+<div id="blackoutOverlay" onclick="handleBlackoutTap()"></div>
 
 <script>
-const SERVICE_UUID = "4fafc202-1fb5-459e-8fcc-c5c9c331914b";
-const CHAR_UUID    = "beb5483e-36e1-4688-b7f5-ea07361b26a9";
+const SERVICE_UUID = '4fafc202-1fb5-459e-8fcc-c5c9c331914b';
+const CHAR_UUID    = 'beb5483e-36e1-4688-b7f5-ea07361b26a9';
 
 const TRACKS = [
-  { num: 1,  artist: "ABBA",            song: "Dancing Queen" },
-  { num: 2,  artist: "The Supremes",    song: "Stop in the Name of Love" },
-  { num: 3,  artist: "Michael Jackson", song: "Rock With You" },
-  { num: 4,  artist: "Bob Marley",      song: "Exodus" },
-  { num: 5,  artist: "Queen",           song: "We Will Rock You" },
-  { num: 6,  artist: "Radiohead",       song: "Creep" },
-  { num: 7,  artist: "The Beatles",     song: "Yesterday" },
-  { num: 8,  artist: "Madness",         song: "Night Boat to Cairo" },
-  { num: 9,  artist: "Neil Diamond",    song: "Sweet Caroline" },
-  { num: 10, artist: "Robbie Williams", song: "Angels" },
-  { num: 11, artist: "Bee Gees",        song: "Stayin' Alive" },
-  { num: 12, artist: "Pink Floyd",      song: "Dark Side of the Moon" }
+  { num: 1,  file: '0001.mp3', artist: 'ABBA',            song: 'Dancing Queen' },
+  { num: 2,  file: '0002.mp3', artist: 'The Supremes',    song: 'Stop in the Name of Love' },
+  { num: 3,  file: '0003.mp3', artist: 'Michael Jackson', song: 'Rock With You' },
+  { num: 4,  file: '0004.mp3', artist: 'Bob Marley',      song: 'Exodus' },
+  { num: 5,  file: '0005.mp3', artist: 'Queen',           song: 'We Will Rock You' },
+  { num: 6,  file: '0006.mp3', artist: 'Radiohead',       song: 'Creep' },
+  { num: 7,  file: '0007.mp3', artist: 'The Beatles',     song: 'Yesterday' },
+  { num: 8,  file: '0008.mp3', artist: 'Madness',         song: 'Night Boat to Cairo' },
+  { num: 9,  file: '0009.mp3', artist: 'Neil Diamond',    song: 'Sweet Caroline' },
+  { num: 10, file: '0010.mp3', artist: 'Robbie Williams', song: 'Angels' },
+  { num: 11, file: '0011.mp3', artist: 'Bee Gees',        song: "Stayin' Alive" },
+  { num: 12, file: '0012.mp3', artist: 'Pink Floyd',      song: 'Dark Side of the Moon' }
 ];
 
-let audioBuffers = {};
+let trackUrls = {};
 let buzzerUrl = null;
-let currentPlayer = new Audio();
+let currentMode = 'easy';
 let armedTrack = 0;
-let scanCounter = 0;
-let appMode = "EASY";
-let pickingTrackNum = 0;
-let wakeLock = null;
+let firstRecordPlayed = false;
+let singlePickTarget = 1;
+let lastBlackoutTap = 0;
+
+const player = new Audio();
+player.preload = 'auto';
+
+function setStatus(main, sub) {
+  if (main !== null) document.getElementById('statusMain').textContent = main;
+  if (sub !== null) document.getElementById('statusSub').textContent = sub;
+}
 
 function renderTracks() {
-  const container = document.getElementById("trackList");
-  container.innerHTML = "";
+  const container = document.getElementById('trackList');
+  container.innerHTML = '';
   TRACKS.forEach(t => {
-    const loaded = !!audioBuffers[t.num];
-    const code = String(t.num).padStart(4, "0");
-    const row = document.createElement("div");
-    row.className = "track-row";
+    const loaded = !!trackUrls[t.num];
+    const row = document.createElement('div');
+    row.className = 'track-item';
     row.innerHTML = `
       <div class="track-info">
-        <span class="track-num">${code}</span><strong>${t.artist}</strong>
-        <span class="track-title">${t.song}</span>
+        <span class="track-title">${String(t.num).padStart(2,'0')}. ${t.artist} &mdash; ${t.song}</span>
+        <span class="track-sub">${t.file} &bull; ${loaded ? '<span class="badge-ok">LOADED</span>' : 'Waiting for file'}</span>
       </div>
-      <span class="track-state ${loaded ? 'ready' : 'missing'}">${loaded ? 'READY' : 'EMPTY'}</span>
-      <button class="mini-btn" onclick="pickSingle(${t.num})">PICK</button>
-      <button class="mini-btn" onclick="testTrack(${t.num})">TEST</button>
+      <div class="track-actions">
+        <button class="mini-btn" onclick="pickSingle(${t.num})">Pick</button>
+        <button class="mini-btn" onclick="testTrack(${t.num})">Test</button>
+      </div>
     `;
     container.appendChild(row);
   });
 }
 
 function setMode(mode) {
-  appMode = mode;
-  document.getElementById("modeEasy").classList.toggle("active", mode === "EASY");
-  document.getElementById("modeFull").classList.toggle("active", mode === "FULL");
-  setStatus(mode === "EASY" ? "Easy Mode Active — All 12 Records Play" : "Full-On Mode Active — #1 Song, #2+ Buzzer");
+  currentMode = mode;
+  document.getElementById('btnEasy').classList.toggle('active', mode === 'easy');
+  document.getElementById('btnFull').classList.toggle('active', mode === 'full');
+  resetRoutine();
 }
 
-function setStatus(msg) {
-  document.getElementById("statusText").textContent = msg;
+function unlockAudio() {
+  player.src = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
+  player.play().then(() => {
+    setStatus('Audio Engine Unlocked', 'iOS/Android audio ready for Bluetooth speaker');
+  }).catch(err => {
+    setStatus('Tap Unlock Again', err.message);
+  });
 }
 
 function handleBatchFiles(files) {
-  for (let f of files) {
-    const lower = f.name.toLowerCase();
-    const match = lower.match(/0*(\d{1,2})\.(mp3|wav|m4a|ogg|aac)$/);
+  let count = 0;
+  for (const file of files) {
+    const lower = file.name.toLowerCase();
+    if (lower.includes('buzz')) {
+      buzzerUrl = URL.createObjectURL(file);
+      document.getElementById('buzzerStatus').innerHTML = '<span class="badge-ok">' + file.name + '</span>';
+      continue;
+    }
+    const match = lower.match(/0*(1[0-2]|[1-9])(?=\D|$)/);
     if (match) {
-      const n = parseInt(match[1], 10);
-      if (n >= 1 && n <= 12) {
-        if (audioBuffers[n]) URL.revokeObjectURL(audioBuffers[n]);
-        audioBuffers[n] = URL.createObjectURL(f);
+      const num = parseInt(match[1], 10);
+      if (num >= 1 && num <= 12) {
+        trackUrls[num] = URL.createObjectURL(file);
+        count++;
       }
     }
   }
   renderTracks();
-  setStatus("Loaded Artist Audio Files");
+  setStatus(`Loaded ${Object.keys(trackUrls).length} / 12 Tracks`, 'Tap Test on any row to verify volume');
 }
 
-function handleBuzzerFile(file) {
-  if (!file) return;
-  if (buzzerUrl) URL.revokeObjectURL(buzzerUrl);
-  buzzerUrl = URL.createObjectURL(file);
-  document.getElementById("buzzerStatus").textContent = "READY";
-  document.getElementById("buzzerStatus").style.color = "#2ecc71";
-  setStatus("Buzzer Audio Ready");
+function handleBuzzerFile(files) {
+  if (files && files[0]) {
+    buzzerUrl = URL.createObjectURL(files[0]);
+    document.getElementById('buzzerStatus').innerHTML = '<span class="badge-ok">' + files[0].name + '</span>';
+    setStatus('Buzzer Clip Loaded', files[0].name);
+  }
 }
 
 function pickSingle(num) {
-  pickingTrackNum = num;
-  document.getElementById("singleInput").click();
+  singlePickTarget = num;
+  const inp = document.getElementById('singleInput');
+  inp.value = '';
+  inp.click();
 }
 
-function handleSingleFile(file) {
-  if (!file || !pickingTrackNum) return;
-  if (audioBuffers[pickingTrackNum]) URL.revokeObjectURL(audioBuffers[pickingTrackNum]);
-  audioBuffers[pickingTrackNum] = URL.createObjectURL(file);
-  renderTracks();
-}
-
-function stopAudio() {
-  currentPlayer.pause();
-  currentPlayer.currentTime = 0;
-}
-
-function playUrl(url, label) {
-  if (!url) {
-    setStatus("Missing Audio File: " + label);
-    return;
+function handleSingleFile(files) {
+  if (files && files[0]) {
+    trackUrls[singlePickTarget] = URL.createObjectURL(files[0]);
+    renderTracks();
+    setStatus(`Loaded Track ${String(singlePickTarget).padStart(2,'0')}`, files[0].name);
   }
-  stopAudio();
-  currentPlayer.src = url;
-  currentPlayer.play().catch(err => setStatus("Tap Screen to Unlock Audio"));
-  setStatus("PLAYING: " + label);
 }
 
 function testTrack(num) {
-  const t = TRACKS.find(x => x.num === num);
-  playUrl(audioBuffers[num], t ? `${t.artist} — ${t.song}` : `Track ${num}`);
+  if (!trackUrls[num]) {
+    setStatus(`Track ${num} Not Loaded`, 'Tap Pick or 3A. Batch Load MP3s first');
+    return;
+  }
+  player.pause();
+  player.currentTime = 0;
+  player.src = trackUrls[num];
+  player.play();
+  const t = TRACKS[num - 1];
+  setStatus(`Testing #${num}: ${t.artist}`, t.song);
 }
 
 function testBuzzer() {
-  playUrl(buzzerUrl, "Buzzer Lockout Clip");
+  if (!buzzerUrl) {
+    setStatus('No Buzzer Loaded', 'Tap 3B. Load Buzzer Clip first');
+    return;
+  }
+  player.pause();
+  player.currentTime = 0;
+  player.src = buzzerUrl;
+  player.play();
+  setStatus('Testing Buzzer Sound', 'Full-On lockout buzzer check');
 }
 
-function resetCounter() {
-  stopAudio();
+function resetRoutine() {
   armedTrack = 0;
-  scanCounter = 0;
-  document.getElementById("scanCountLabel").textContent = "0";
-  setStatus("Reset — Armed For Record #1");
+  firstRecordPlayed = false;
+  player.pause();
+  player.currentTime = 0;
+  const modeLabel = currentMode === 'easy' ? 'Easy (All 12 Tracks Active)' : 'Full-On (#1 Song, #2–12 Buzzer)';
+  setStatus('System Reset & Ready', `Mode: ${modeLabel} • Waiting for Record #1`);
 }
 
-function handleBleCommand(raw) {
-  const cmd = raw.trim().toUpperCase();
-  if (cmd.startsWith("ARM:")) {
-    const num = parseInt(cmd.split(":")[1], 10);
-    if (num >= 1 && num <= 12) {
-      stopAudio();
-      armedTrack = num;
-      scanCounter++;
-      document.getElementById("scanCountLabel").textContent = String(scanCounter);
-      const t = TRACKS.find(x => x.num === num);
-      if (appMode === "FULL" && scanCounter > 1) {
-        setStatus(`Armed #${scanCounter}: Buzzer Lockout (${t.artist})`);
-      } else {
-        setStatus(`Armed #${scanCounter}: ${t.artist} — ${t.song}`);
-      }
+function enterBlackout() {
+  document.getElementById('blackoutOverlay').style.display = 'block';
+}
+
+function handleBlackoutTap() {
+  const now = Date.now();
+  if (now - lastBlackoutTap < 400) {
+    document.getElementById('blackoutOverlay').style.display = 'none';
+  }
+  lastBlackoutTap = now;
+}
+
+function handleTurntableCommand(raw) {
+  const cmd = raw.trim();
+  if (cmd.startsWith('ARM:')) {
+    armedTrack = parseInt(cmd.split(':')[1], 10) || 0;
+    const t = TRACKS[armedTrack - 1];
+    const label = t ? `${t.artist} - ${t.song}` : `Track ${armedTrack}`;
+    if (currentMode === 'full' && firstRecordPlayed) {
+      setStatus(`Armed Lockout #${armedTrack}: BUZZER`, 'Sweep arm or touch pad for buzzer');
+    } else {
+      setStatus(`Armed #${armedTrack}: ${label}`, 'Ready to play');
     }
-  } else if (cmd === "PLAY") {
-    if (armedTrack > 0) {
-      if (appMode === "FULL" && scanCounter > 1) {
-        playUrl(buzzerUrl, "Buzzer Lockout (#" + scanCounter + ")");
-      } else {
-        const t = TRACKS.find(x => x.num === armedTrack);
-        playUrl(audioBuffers[armedTrack], `${t.artist} — ${t.song}`);
+  } else if (cmd === 'PLAY') {
+    if (currentMode === 'full' && firstRecordPlayed) {
+      if (buzzerUrl) {
+        player.pause();
+        player.currentTime = 0;
+        player.src = buzzerUrl;
+        player.play();
       }
+      setStatus('LOCKOUT BUZZER TRIGGERED', 'Reset turntable to unlock next spectator');
+    } else if (armedTrack > 0 && trackUrls[armedTrack]) {
+      player.pause();
+      player.currentTime = 0;
+      player.src = trackUrls[armedTrack];
+      player.play();
+      firstRecordPlayed = true;
+      const t = TRACKS[armedTrack - 1];
+      setStatus(`NOW PLAYING: ${t.artist}`, t.song);
     }
-  } else if (cmd === "STOP") {
-    stopAudio();
-    setStatus("Stopped");
-  } else if (cmd === "RESET") {
-    resetCounter();
+  } else if (cmd === 'STOP') {
+    player.pause();
+    setStatus('Playback Stopped', 'Ready');
+  } else if (cmd === 'RESET') {
+    resetRoutine();
   }
 }
 
 async function connectBLE() {
   try {
-    setStatus("Searching For Turntable...");
+    setStatus('Scanning for Turntable...', 'Select "Turntable Standalone" in popup');
     const device = await navigator.bluetooth.requestDevice({
-      acceptAllDevices: true,
-      optionalServices: [SERVICE_UUID]
-    });
-    device.addEventListener("gattserverdisconnected", () => {
-      const b = document.getElementById("bleBadge");
-      b.textContent = "DISCONNECTED";
-      b.className = "badge badge-off";
-      setStatus("Turntable Disconnected");
+      filters: [{ services: [SERVICE_UUID] }]
     });
     const server = await device.gatt.connect();
     const service = await server.getPrimaryService(SERVICE_UUID);
     const char = await service.getCharacteristic(CHAR_UUID);
     await char.startNotifications();
-    char.addEventListener("characteristicvaluechanged", e => {
+    char.addEventListener('characteristicvaluechanged', e => {
       const val = new TextDecoder().decode(e.target.value);
-      handleBleCommand(val);
+      handleTurntableCommand(val);
     });
-    const b = document.getElementById("bleBadge");
-    b.textContent = "LINKED";
-    b.className = "badge badge-on";
-    setStatus("Turntable Linked — Ready");
+    device.addEventListener('gattserverdisconnected', () => {
+      setStatus('Turntable Disconnected', 'Tap 1. Connect Turntable to reconnect');
+    });
+    setStatus('Turntable Connected!', 'Tap 2. Unlock Audio Engine next');
   } catch (err) {
-    setStatus("BLE Cancelled / Error");
+    setStatus('Connection Cancelled / Error', err.message);
   }
 }
-
-async function enterBlackout() {
-  document.getElementById("blackoutOverlay").style.display = "block";
-  try {
-    if ("wakeLock" in navigator) {
-      wakeLock = await navigator.wakeLock.request("screen");
-    }
-  } catch (e) {}
-}
-
-let lastTap = 0;
-document.getElementById("blackoutOverlay").addEventListener("touchend", () => {
-  const now = Date.now();
-  if (now - lastTap < 350) {
-    document.getElementById("blackoutOverlay").style.display = "none";
-    if (wakeLock) { wakeLock.release().catch(() => {}); wakeLock = null; }
-  }
-  lastTap = now;
-});
 
 renderTracks();
 </script>
